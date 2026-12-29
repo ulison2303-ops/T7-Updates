@@ -1,0 +1,31 @@
+name: Publish signed Android APK 0.1.7
+on:
+  push:
+    branches:
+      - 'release/tgd-0.1.7-android'
+permissions:
+  contents: write
+jobs:
+  publish:
+    if: github.repository == 'ulison2303-ops/T7-Updates' && github.event.created == true
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - name: Fetch only the release inputs
+        uses: actions/checkout@v4
+        with:
+          sparse-checkout: |
+            /android/0.1.7/
+          sparse-checkout-cone-mode: false
+          persist-credentials: false
+      - name: Reassemble and verify the signed APK
+        working-directory: android/0.1.7
+        run: |
+          python3 restore.py
+          echo '12ef2cb51209952bb83c337038f5b5456290913ba94c7f59950e90f028d53764  TGD_0.1.7_A.apk' | sha256sum --check
+      - name: Publish the verified binary
+        working-directory: android/0.1.7
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          gh release create tgd-0.1.7-android TGD_0.1.7_A.apk --repo "$GITHUB_REPOSITORY" --target "$GITHUB_SHA" --title "Там, где дом · 0.1.7 · А" --notes-file notes.md --latest=false
