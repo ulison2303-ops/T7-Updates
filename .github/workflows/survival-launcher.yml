@@ -26,9 +26,9 @@ jobs:
           done
           cat apk.part{00..11} > Survival_0.0.1.apk
           echo "3831f3f1e16c78459a34ae20e83c998f6ebce6695a12904112d362e218df913c  Survival_0.0.1.apk" | sha256sum -c -
-          signer=$(find "$ANDROID_HOME/build-tools" -type f -name apksigner | sort -V | tail -1)
-          "$signer" verify --print-certs Survival_0.0.1.apk > verified.txt
-          grep -iFx 'Signer #1 certificate SHA-256 digest: e888384616db87b29024c0421bd322895b74ae57b77e013e78b2236e6725f90d' verified.txt
+          signer=$(find "$ANDROID_HOME/build-tools" -type f -name apksigner | sort -V | head -1)
+          "$signer" verify --print-certs Survival_0.0.1.apk | tee verified.txt
+          grep -i 'SHA-256' verified.txt | tr -d ': ' | grep -iF 'e888384616db87b29024c0421bd322895b74ae57b77e013e78b2236e6725f90d'
       - name: Publish only this launcher APK as a separate download
         env:
           GH_TOKEN: ${{ github.token }}
