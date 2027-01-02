@@ -1,0 +1,15 @@
+[
+  {
+    "tag_name": "pine-android-4",
+    "draft": false,
+    "assets": [
+      {
+        "name": "Pine-4.apk",
+        "browser_download_url": "https://github.com/ulison2303-ops/T7-Updates/releases/download/pine-android-4/Pine-4.apk",
+        "state": "uploaded",
+        "size": 197265324,
+        "digest": "sha256:288817ddfdb7c20a70fccba9cd6098ee09232536255655d5a89f0125c1ffe2b9"
+      }
+    ]
+  }
+]
