@@ -1,8 +1,8 @@
 {
   "channel": "survival-v1",
-  "version": 2,
-  "file": "survival-2.zip",
-  "size": 1172,
-  "sha256": "2e0e4e5329ab1ada3495cac78eb937b53c6ffedfdffe216f94a8fc689e45eddd",
-  "signature": "Usvc+3o3d8uCtPC8AY0vMsLg3BO/w7/kEp5Ks3YdfzkgKOzHyEZg6WDUrLsv5s90NcFBoyyAmJTId7VUvO63tj9OTsLjF+TNYt/rcvn5HIG4dWEGTlWIrPBs/I0nWkOUfa0MqjORX4Pg+LOlYuhttavWTSpJajBUQYilRxd38PbQT7p05VIanJMbH6rSR3pBU1DHd9YRgcxMpxBuThUOR9RW76Gx8okt9Zvlxr+kB1ow5xtnh8bRMnc3MymZjOcVjztt6CYsaVHVTytmfWxpUpQtStbK3KMnkInbVkPEHSFTNvDcl53Mulf64HI2Q6gC3PCWEtQUGigWuotOqa0nW8CCsAz1QDFSzjC+v2WjEZUhUmcmA2Ukh3QXwZkp0BT3e4JouLlGd6VF8gDQ7W7qOSd0pCzVWq8nOiKxUDEbCEUbjIbrcI8cXlpWKh7jxhYQhreBfnN8gNbzvZLPgKsID7NzZHe0KT6LZ/1eFqqpZd3HgpZboGEElEnGJi4bw+gA"
+  "version": 3,
+  "file": "survival-3.zip",
+  "size": 59869,
+  "sha256": "e2f443a149f11d63e918eeaafc382e16670c7995c8625371dd84808b507b9e2e",
+  "signature": "HSYTvN0woXK00hhJPOkvu3hWNgINntp2hLpnZPfKPwF1UePHLq2EmG89vdMUYtChuRnmHwY1Gc42EQZi96GqraODd/z8reoReW6TkHd9jEsNkNByYX7h6pgVef+rDogCrc5jdjm/hxnhkAdifRfKYSRys5OtZ8Zna2OmsroEjPMmlxvjzCX1xtKVl2VISWc17j3ycM66GKLHn+Ycc2jMfBjAL9PYBG9334XRREA7ZKT8xOB+lgUdQMpwbbNopeZ0OMU5R63cHMKv/ATnL5kOT8pnBaL+8/eQznwk0SnNFwwi1VoVuZEP7ZhllvcJ5xJCO6Je4y744HPJi5X/Ld87wjJUR8bb7H+lJI8qAlv2Ifcuwdith8KUB/0vtvnX5LK/HGqQ8Qs7j9SoI+L/QYXNI7v+jXsbLyOm4ELnrYZJhNtGzS6ezFS8pAo6vEdCrl++5XfbdiHWpU/3qYwUfn1704s9ecB2wpCIbEtxuFVzHDdAxiwu02SY0re1nza+37Z/"
 }
