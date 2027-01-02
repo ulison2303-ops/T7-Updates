@@ -1,0 +1,38 @@
+name: Publish the signed Survival launcher
+on:
+  push:
+    branches: [publish/survival-launcher-001]
+    paths: ['.github/workflows/survival-launcher.yml']
+
+permissions:
+  contents: read
+
+jobs:
+  launcher:
+    if: github.repository == 'ulison2303-ops/T7-Updates' && github.actor == github.repository_owner && github.triggering_actor == github.repository_owner
+    runs-on: ubuntu-latest
+    timeout-minutes: 8
+    permissions:
+      contents: write
+    steps:
+      - name: Reassemble and verify the already published Android launcher
+        shell: bash
+        run: |
+          set -euo pipefail
+          mkdir launcher
+          cd launcher
+          for n in {00..11}; do
+            curl -fsSL --retry 3 "https://raw.githubusercontent.com/ulison2303-ops/T7-Updates/806de12bf75e646fb93cb1272c6c761ffff649e0/survival/0.0.1/apk.part$n" -o "apk.part$n"
+          done
+          cat apk.part{00..11} > Survival_0.0.1.apk
+          echo "3831f3f1e16c78459a34ae20e83c998f6ebce6695a12904112d362e218df913c  Survival_0.0.1.apk" | sha256sum -c -
+          signer=$(find "$ANDROID_HOME/build-tools" -type f -name apksigner | sort -V | tail -1)
+          "$signer" verify --print-certs Survival_0.0.1.apk > verified.txt
+          grep -iFx 'Signer #1 certificate SHA-256 digest: e888384616db87b29024c0421bd322895b74ae57b77e013e78b2236e6725f90d' verified.txt
+      - name: Publish only this launcher APK as a separate download
+        env:
+          GH_TOKEN: ${{ github.token }}
+        shell: bash
+        run: |
+          set -euo pipefail
+          gh release create survival-launcher-001 launcher/Survival_0.0.1.apk --target 806de12bf75e646fb93cb1272c6c761ffff649e0 --repo ulison2303-ops/T7-Updates --prerelease --latest=false --title 'Игра в выживание · Лаунчер для Android' --notes 'Установите лаунчер, откройте «Игра в выживание» и нажмите «Обновить», затем «Играть». Версия базового установщика 0.0.1. SHA-256 3831f3f1e16c78459a34ae20e83c998f6ebce6695a12904112d362e218df913c'
