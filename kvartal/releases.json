@@ -1,0 +1,15 @@
+[
+  {
+    "tag_name": "kvartal-android-1",
+    "draft": false,
+    "assets": [
+      {
+        "name": "Kvartal-1.apk",
+        "browser_download_url": "https://github.com/ulison2303-ops/T7-Updates/releases/download/kvartal-android-1/Kvartal-1.apk",
+        "state": "uploaded",
+        "size": 212473778,
+        "digest": "sha256:5efaf237a99e58f754f7e06d8743e409e66b7caeb5c946473d3de10cb6b4a61f"
+      }
+    ]
+  }
+]
